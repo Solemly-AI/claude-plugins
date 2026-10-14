@@ -1,0 +1,17 @@
+{
+  "name": "solemly",
+  "owner": {
+    "name": "Solemly",
+    "url": "https://solemly.com"
+  },
+  "metadata": {
+    "description": "Solemly's plugins for Claude Code: fix what Solemly's code review found on your pull request."
+  },
+  "plugins": [
+    {
+      "name": "solemly",
+      "source": "./plugins/solemly",
+      "description": "Fix what Solemly's code review found on your pull request, from Claude Code."
+    }
+  ]
+}
