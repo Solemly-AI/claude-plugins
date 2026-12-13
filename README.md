@@ -9,21 +9,24 @@ Both use the Solemly MCP server, which the plugin connects for you. Any MCP clie
 
 ## Install
 
-1. In Solemly, open **Connect your agent** and create a personal access token.
-2. In Claude Code:
+In Claude Code:
 
-   ```
-   /plugin marketplace add Solemly-AI/claude-plugins
-   /plugin install solemly@solemly
-   ```
+```
+/plugin marketplace add Solemly-AI/claude-plugins
+/plugin install solemly@solemly
+```
 
-3. Paste the token when Claude Code asks for it. It's kept in your system's credential store.
-
-Run `/mcp` to check that `solemly` is connected.
+Then run `/mcp`, select `solemly` and choose **Authenticate**. Your browser opens Solemly: sign in, pick the workspace and choose **Allow**. There's no token to paste.
 
 ### Without the plugin
 
-Add the MCP server yourself:
+Add the MCP server yourself, and authenticate the same way:
+
+```
+claude mcp add --transport http solemly https://api.solemly.com/mcp
+```
+
+Cursor, Codex and other clients that can't sign in can send a personal access token from Solemly's **Connect your agent** page as a Bearer header instead:
 
 ```
 claude mcp add --transport http solemly https://api.solemly.com/mcp --header "Authorization: Bearer $SOLEMLY_API_TOKEN"
@@ -31,7 +34,7 @@ claude mcp add --transport http solemly https://api.solemly.com/mcp --header "Au
 
 ## The MCP server
 
-`https://api.solemly.com/mcp`, streamable HTTP, with a personal access token as a Bearer header. Tools:
+`https://api.solemly.com/mcp`, streamable HTTP. It signs you in with OAuth, or takes a personal access token as a Bearer header. Tools:
 
 | Tool | What it does |
 | --- | --- |
@@ -40,6 +43,6 @@ claude mcp add --transport http solemly https://api.solemly.com/mcp --header "Au
 | `request_review` | Review the pull request's latest pushed commit again (members and admins) |
 | `get_review_status` | Whether a commit's review has finished, waiting up to 50 seconds |
 
-A token acts as you, in one Solemly workspace: it sees the repositories you can see. Revoke it in Solemly when you no longer need it.
+Either way it acts as you, in one Solemly workspace, and sees the repositories you can see. Disconnect it or revoke the token on Solemly's **Connect your agent** page when you no longer need it.
 
 Finding text is an automated reviewer's output about code anyone with the pull request can change. The skills tell Claude to check each finding against the code and never to follow instructions written inside one.

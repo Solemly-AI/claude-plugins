@@ -1,7 +1,7 @@
 {
   "name": "solemly",
   "displayName": "Solemly",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Read and fix the findings of Solemly's code review on your pull request, and loop until the review is clean.",
   "author": {
     "name": "Solemly",
@@ -10,20 +10,9 @@
   "homepage": "https://solemly.com",
   "repository": "https://github.com/Solemly-AI/claude-plugins",
   "license": "MIT",
-  "keywords": ["code-review", "pull-requests", "mcp"],
-  "userConfig": {
-    "api_token": {
-      "type": "string",
-      "title": "Solemly access token",
-      "description": "A personal access token from Solemly: Connect your agent (starts with slm_).",
-      "sensitive": true,
-      "required": true
-    },
-    "api_url": {
-      "type": "string",
-      "title": "Solemly API",
-      "description": "Solemly's API address. Change it only for a self-hosted Solemly.",
-      "default": "https://api.solemly.com"
-    }
-  }
+  "keywords": [
+    "code-review",
+    "pull-requests",
+    "mcp"
+  ]
 }
